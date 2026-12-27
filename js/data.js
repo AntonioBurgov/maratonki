@@ -10,7 +10,7 @@ export const IM={"neon-back": [1331, 910], "neon-back-s": [420, 287], "neon-fron
 export const fl=id=>FL.find(f=>f.id===id);
 export const parse=id=>{const [k,v,...r]=String(id).split('-');return !r.length&&fl(k)&&SIZES.includes(+v)&&String(+v)===v?{f:fl(k),v:+v}:null};
 export const price=id=>parse(id).f.p;
-export const eur=c=>(c/100).toFixed(2).replace('.',',')+' €';
+export const eur=c=>(c/100).toFixed(2).replace('.',',')+' €';
 export const title=id=>parse(id).f.n;
 export const describe=id=>'Номер '+parse(id).v;
 export const img=(k,o='')=>`<img src="assets/img/${k}.webp" alt="" width="${IM[k][0]}" height="${IM[k][1]}" draggable="false"${o}>`;
